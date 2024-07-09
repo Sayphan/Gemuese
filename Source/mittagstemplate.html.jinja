@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mittagsübersicht</title>
+    <link rel="stylesheet" href="mittagsuebersicht.css">
+    <script src="mittagsuebersicht.js"></script>
+</head>
+<body>
+<header>
+    Speisepläne für die KW-{{ KW }} vom {{Start}} bis {{Ende}}
+</header>
+
+<nav>
+    {% for tagesMenue in items %}
+    <button onclick="showContent('{{ tagesMenue.tag | lower }}')">{{ tagesMenue.tag }}</button>
+    {% endfor %}
+</nav>
+
+{% for tagesMenue in items %}
+<div id="{{ tagesMenue.tag | lower }}" class="content">
+    <h2>{{ tagesMenue.tag }}</h2>
+    {% for kantinenmenue in tagesMenue.kantinenMenues %}
+    <h3>{{ kantinenmenue.kantine }} :</h3>
+    <table>
+		<tHead>
+			<tr>
+				<th>Menu</th>
+				<th>Preis</th>
+			</tr>
+		</tHead>
+		<tbody>
+        {% for menu in kantinenmenue.menues %}
+			<tr>
+				<td>{{menu.menu}}</td>
+				<td>{{menu.preis}}</td>
+			</tr>
+		{% endfor %}
+		</tbody>
+    </table>
+    {% endfor %}
+</div>
+{% endfor %}
+
+</body>
+</html>

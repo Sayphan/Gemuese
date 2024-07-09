@@ -1,11 +1,11 @@
 # GeMüSE
 
-G - Generierungscript  
+G - Generierungsscript  
 e - einer  
-m - Mittags-  
+M - Mittags-  
 ü - Übersicht für  
-s - Standort  
-e - Erfurt  
+S - Standort  
+E - Erfurt  
 
 ## Getting started
 
