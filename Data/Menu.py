@@ -4,11 +4,12 @@ class Menue(object):
         self.menu = menu
         self.preis = preis
 
+
 class KantinenMenue(object):
     """Datenobjekt, welches alle Menüs für eine Kantine enthält."""
     def __init__(self, kantine: str):
         self.kantine = kantine
-        self.menues:list[Menue] = []
+        self.menues: list[Menue] = []
 
     def append(self, menue: Menue) -> None:
         """Fügt ein Menü hinzu."""
@@ -16,7 +17,7 @@ class KantinenMenue(object):
 
     def replaceLastCost(self, preis: str) -> None:
         """Ersetzt den Preis in dem letzten Menü"""
-        if(len(self.menues) < 1):
+        if len(self.menues) < 1:
             raise Exception("Preis des letzten Menüs kann nicht ersetzt werden.")
 
         item = self.menues[-1]
@@ -24,6 +25,7 @@ class KantinenMenue(object):
 
     def __len__(self) -> int:
         return len(self.menues)
+
 
 class TagesMenue(object):
     """Datenobjekt, welches alle Menüs des Tages enthält."""
@@ -43,6 +45,7 @@ class TagesMenue(object):
         else:
             return False
 
+
 class Uebersicht(object):
     """Datenobjekt, welches alle Menüs und die aufgetretenen Fehler beinhaltet."""
     def __init__(self):
@@ -59,6 +62,6 @@ class Uebersicht(object):
         else:
             item.append(tagesMenue.kantinenMenues.pop())
 
-    def appendError(self, error:str) -> None:
+    def appendError(self, error: str) -> None:
         """Fügt einen Fehlerstring der Übersicht hinzu."""
         self.allErrors.append(error)

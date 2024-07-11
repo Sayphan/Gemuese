@@ -5,16 +5,14 @@ from pymupdf import Document, Page, table
 from datetime import date as Date, timedelta
 from Data import Menue, TagesMenue, KantinenMenue, Uebersicht
 
+
 class DataProvider(object):
-    def __init__(self, date:Date = None) -> None:
-        if date == None:
-            self._date = Date.today()
-        else:
-            self._date = date
+    def __init__(self, date: Date = Date.today()) -> None:
+        self._date = date
 
-        self.wochenDict:dict[int, str] = {0:"Montag", 1:"Dienstag", 2:"Mittwoch", 3:"Donnerstag", 4:"Freitag"}
+        self.wochenDict: dict[int, str] = {0: "Montag", 1: "Dienstag", 2: "Mittwoch", 3: "Donnerstag", 4: "Freitag"}
 
-    #region Basics
+    # region Basics
     def getKW(self) -> str:
         """Gibt die akuelle Kalenderwoche zurück"""
         # die Kalenderwochen müssen 2 stellig sein
@@ -32,22 +30,22 @@ class DataProvider(object):
 
     def _getGulaschPropertys(self) -> tuple[str, list[str]]:
         """Gibt die Eigenschaften für die Gulaschkanone zurück."""
-        url = f'https://gulaschkanone-erfurt.de/standorte-und-speiseplaene/'
-        searchterms = [f'Sued-Ost-KW{self.getKW()}', f'.pdf']
+        url = 'https://gulaschkanone-erfurt.de/standorte-und-speiseplaene/'
+        searchterms = [f'Sued-Ost-KW{self.getKW()}', '.pdf']
 
         return (url, searchterms)
 
     def _getMelexisPropertys(self) -> tuple[str, list[str]]:
         """Gibt die Eigenschaften für das Melexis zurück."""
-        url = f'https://www.essecke-erfurt.de/mittagsverpflegung/essecke-melexis/'
-        searchterms = [f'Speiseplan+{self.getKW()}', f'.pdf']
+        url = 'https://www.essecke-erfurt.de/mittagsverpflegung/essecke-melexis/'
+        searchterms = [f'Speiseplan+{self.getKW()}', '.pdf']
 
         return (url, searchterms)
 
     def _getSportklinikPropertys(self) -> tuple[str, list[str]]:
         """Gibt die Eigenschaften für die Sportklinik zurück."""
-        url = f'https://sportklinik-erfurt.de/klinik/'
-        searchterms = [f'Kw{self.getKW()}', f'.pdf']
+        url = 'https://sportklinik-erfurt.de/klinik/'
+        searchterms = [f'Kw{self.getKW()}', '.pdf']
 
         return (url, searchterms)
 
@@ -60,26 +58,26 @@ class DataProvider(object):
         value = value.replace("\n", " ")
 
         # solange wiederholen bis keine doppelten leerzeichen mehr gefunden werden
-        while(True):
+        while (True):
             value = value.replace("  ", " ")
             if value.find('  ') == -1:
                 return value.strip()
 
-    def _getEuroFromString(self, text : str) -> str:
+    def _getEuroFromString(self, text: str) -> str:
         """Extrahiert den Euro-Wert aus dem übergebenen String und gibt ihn zurück."""
         if text:
             # finde alle float (separator = Komma) in string
-            text_value : list[float] = findall(r"[-+]?(?:\d*\,*\d+)", text)
+            textValue: list[float] = findall(r"[-+]?(?:\d*\,*\d+)", text)
             # Wenn etwas gefunden worde, nimm den ersten Treffer
-            if len(text_value) > 0:
-                return f'{text_value[0]} €'
+            if len(textValue) > 0:
+                return f'{textValue[0]} €'
             else:
                 return None
         else:
             return text
-    #endregion
+    # endregion
 
-    #region collect
+    # region collect
     def _checkAllInString(self, searchTerms: list[str], value: str) -> bool:
         '''Prüft ob alle Ausdrücke im zu durchsuchenden String vorhanden sind.'''
         for searchTerm in searchTerms:
@@ -89,7 +87,10 @@ class DataProvider(object):
         return True
 
     def _getFileAsBytes(self, url: str, suchNames: list[str]) -> bytes:
-        '''Sucht einen Dateilink mittels des gegebenen Suchnamen von der gegebenen URL und lädt die Datei in einen Byte-String.'''
+        '''
+        Sucht einen Dateilink mittels des gegebenen Suchnamen von der gegebenen URL
+        und lädt die Datei in einen Byte-String.
+        '''
         # lädt die Website und formatieren die Antwort ...
         response = requestGet(url, timeout=5)
         soup = BeautifulSoup(response.content, "html.parser")
@@ -104,83 +105,95 @@ class DataProvider(object):
                 response = requestGet(url_link)
                 # Prüfung ob die Datei korrekt geladen werden konnte
                 if response.status_code != 200:
-                    raise Exception(f'Beim Zugriff auf: {url}\r\n ist der folgende Fehler aufgetreten:\r\n {response.status_code} - {response.reason}')
+                    raise Exception(f'Beim Zugriff auf: {url}\r\n ist der folgende Fehler aufgetreten:\r\n \
+                                    {response.status_code} - {response.reason}')
 
                 return response.content
 
         # Wenn nichts gefunden worde, dann werfen wir eine Exception
         raise FileNotFoundError(f'Der Speiseplan konnte nicht von der Seite: {url} geladen werden.')
 
-    def _getMenus(self, kantine: str, uebersicht:Uebersicht, datei: bytes) -> None:
+    def _getMenus(self, kantine: str, uebersicht: Uebersicht, datei: bytes) -> None:
         '''Öffnet die gegebene Datei und lädt alle gefundenen Menüs in die Übersicht. Gültig für Melexis/Sportklinik'''
         # Öffnen der Datei und aus der ersten Seite suchen wir alle Tabellen
-        doc:Document = Document(stream=datei)
-        page:Page = doc[0]
+        doc: Document = Document(stream=datei)
+        page: Page = doc[0]
         tableFinder: table.TableFinder = page.find_tables()
 
         # wenn wir Tabellen gefunden haben, dann laden wir alle Informationen aus der ersten Tabelle
         if len(tableFinder.tables) > 0:
-            tab:table = tableFinder[0]
-            data: list[str|None] = tab.extract()
+            tab: table = tableFinder[0]
+            data: list[str | None] = tab.extract()
 
             # laden aller Preise aus der ersten Zeile der Tabelle
-            Preise : list[str] = [self._getEuroFromString(header_value) for header_value in data[0][1:] ]
+            preise: list[str] = [self._getEuroFromString(header_value) for header_value in data[0][1:]]
 
-            for wochentag in range(0,5): # Mo bis Fr
+            for wochentag in range(0, 5):   # Mo bis Fr
                 currentMenu = KantinenMenue(kantine)
                 # Erste Zeile ist Tabellenkopf und ab zweiter Zeile sind die Menüs der einzelnen Tage:
                 data_array = data[wochentag + 1]
                 counter = 0
-                for value in data_array[1:]: #erste Spalte ist der Tagesname, brauchen wir nicht
-                    if Preise[counter] : # wenn ein Preis gefunden worde
-                        currentMenu.append(Menue(self._replaceString(value), Preise[counter]))
+                for value in data_array[1:]:    # erste Spalte ist der Tagesname, brauchen wir nicht
+                    if preise[counter]:    # wenn ein Preis gefunden worde
+                        currentMenu.append(Menue(self._replaceString(value), preise[counter]))
                     else:
                         currentMenu.append(Menue(self._replaceString(value), ""))
-                    counter+=1
+                    counter += 1
 
                 # Mindestens eine Zeile erzeugen
                 if len(currentMenu) == 0:
-                    currentMenu.append(Menue("",""))
+                    currentMenu.append(Menue("", ""))
 
-                tagesMenue = TagesMenue(self.wochenDict.get(wochentag), Date.today().weekday() == wochentag, currentMenu)
+                tagesMenue = TagesMenue(self.wochenDict.get(wochentag),
+                                        Date.today().weekday() == wochentag,
+                                        currentMenu)
                 uebersicht.appendTagesMenu(tagesMenue)
 
-    def _getMenusGulaschMenues(self, kantine: str, uebersicht:Uebersicht, file: bytes) -> None:
+    def _getMenusGulaschMenues(self, kantine: str, uebersicht: Uebersicht, file: bytes) -> None:
         '''Öffnet die gegebene Datei und lädt alle gefundenen Menüs in die Übersicht. Gültig für Sportklinik'''
         # Öffnen der Datei und aus der ersten Seite suchen wir alle Tabellen
         doc: Document = Document(stream=file)
         page: Page = doc[0]
-        tableFinder: table.TableFinder = page.find_tables(vertical_strategy="lines_strict", horizontal_strategy='lines_strict') # ignoriert füllfarbe von zellen zur Erkennung
+        # Strategy ignoriert füllfarbe von Zellen zur Erkennung
+        tableFinder: table.TableFinder = page.find_tables(vertical_strategy="lines_strict",
+                                                          horizontal_strategy='lines_strict')
 
         # wenn wir Tabellen gefunden haben, dann laden wir alle Informationen aus der ersten Tabelle
         if len(tableFinder.tables) > 0:
-            tab:table = tableFinder[0]
-            data: list[str|None] = tab.extract()
+            tab: table = tableFinder[0]
+            data: list[str | None] = tab.extract()
 
-            for wochentag in range(0,5): # Mo bis Fr
+            for wochentag in range(0, 5):   # Mo bis Fr
                 currentMenu = KantinenMenue(kantine)
                 # wdh. für jede Datenzeile -> erste Zeile ist Überschrift mit Wochentagen (links nach rechts)
-                for dataRow in data[1:]: # start mit 2. Zeile
+                for dataRow in data[1:]:    # start mit 2. Zeile
                     # Extrahiere den Eintrag aus der Spalte für den entsprechenden Wochentag
                     text = self._replaceString(dataRow[wochentag])
                     # wir wollen keine Leereinträge -> Skip
                     # 'Scan mich: kann entstehen, wenn er den QR Code als Zelle interpretiert
                     if not text or 'scan mich:' in str.lower(text):
                         continue
-                    elif text[-1] == '~' or (text[-1] == '€' and len(text) > 6): # Sonderfallbehandlung für chili con carne
-                        euro = self._getEuroFromString(text) #ermittle den Preis aus dem String
-                        menu = text.rstrip("0123456789,€~: ") #ermittle den eigentlichen Namen aus dem String
+                    # Sonderfallbehandlung für chili con carne
+                    elif text[-1] == '~' or (text[-1] == '€' and len(text) > 6):
+                        # ermittle den Preis aus dem String
+                        euro = self._getEuroFromString(text)
+                        # ermittle den eigentlichen Namen aus dem String
+                        menu = text.rstrip("0123456789,€~: ")
                         currentMenu.append(Menue(menu, euro))
-                    elif text[-1] == '€': # Wenn der Text auf € endet, ist es der Preis für das Menü aus der vorherigen Zeile
+                    # Wenn der Text auf € endet, ist es der Preis für das Menü aus der vorherigen Zeile
+                    elif text[-1] == '€':
                         currentMenu.replaceLastCost(text)
-                    else: # ansonsten ist es das Menü selber
+                    # ansonsten ist es das Menü selber
+                    else:
                         currentMenu.append(Menue(text, ""))
 
                 # Mindestens eine Zeile erzeugen
                 if len(currentMenu) == 0:
-                    currentMenu.append(Menue("",""))
+                    currentMenu.append(Menue("", ""))
 
-                tagesMenue = TagesMenue(self.wochenDict.get(wochentag), Date.today().weekday() == wochentag, currentMenu)
+                tagesMenue = TagesMenue(self.wochenDict.get(wochentag),
+                                        Date.today().weekday() == wochentag,
+                                        currentMenu)
                 uebersicht.appendTagesMenu(tagesMenue)
 
     def collectMenues(self) -> Uebersicht:
@@ -194,7 +207,7 @@ class DataProvider(object):
                 url, searchterms = getProps()
                 getMenues(name, uebersicht, self._getFileAsBytes(url, searchterms))
             except Exception as Ex:
-                uebersicht.appendError(str(Ex))
+                uebersicht.appendError(f'{name}: {str(Ex)}')
 
         return uebersicht
-#endregion
+# endregion
