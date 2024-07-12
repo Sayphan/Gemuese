@@ -1,8 +1,7 @@
+image: reg.goibykus.de/docker-hub/library/python:3.12
+
 variables:
   PIP_CACHE_DIR: "${CI_PROJECT_DIR}/.cache/pip"
-  DOCKER_REGISTRY: "reg.goibykus.de/docker-hub/"
-
-image: ${DOCKER_REGISTRY}/python/python:3.12
 
 stages:
   - execution
@@ -40,7 +39,7 @@ lint:
 
 sonarqube-analyze:
   image:
-    name: ${DOCKER_REGISTRY}/sonarsource/sonar-scanner-cli:5.0.1
+    name: reg.goibykus.de/docker-hub/sonarsource/sonar-scanner-cli:5.0.1
     entrypoint: [""]
   stage: analyze
   allow_failure: true
