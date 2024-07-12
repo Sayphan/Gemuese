@@ -1,4 +1,4 @@
-image: python:3.12
+image: reg.goibykus.de/docker-hub/library/python:3.12
 
 stages:
   - execution
