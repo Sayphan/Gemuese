@@ -1,12 +1,13 @@
-image: reg.goibykus.de/docker-hub/library/python:3.12
+variables:
+  PIP_CACHE_DIR: "${CI_PROJECT_DIR}/.cache/pip"
+  DOCKER_REGISTRY: "reg.goibykus.de/docker-hub/sonarsource"
+
+image: ${DOCKER_REGISTRY}/python:3.12
 
 stages:
   - execution
   - test
   - analyze
-
-variables:
-  PIP_CACHE_DIR: "${CI_PROJECT_DIR}/.cache/pip"
 
 run:
   stage: execution
@@ -32,22 +33,20 @@ lint:
   stage: analyze
   allow_failure: true
   rules:
-    - if: ${CI_MERGE_REQUEST_IID}
-    - if: ${CI_COMMIT_BRANCH} == ${CI_DEFAULT_BRANCH}
+    - if: $CI_MERGE_REQUEST_IID || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - pip install flake8
     - flake8
 
 sonarqube-analyze:
   image:
-    name: reg.goibykus.de/docker-hub/sonarsource/sonar-scanner-cli:5.0.1
+    name: ${DOCKER_REGISTRY}/sonar-scanner-cli:5.0.1
     entrypoint: [""]
   stage: analyze
   allow_failure: true
   needs: []
   rules:
-    - if: ${CI_MERGE_REQUEST_IID}
-    - if: ${CI_COMMIT_BRANCH} == ${CI_DEFAULT_BRANCH}
+    - if: $CI_MERGE_REQUEST_IID || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   variables:
     GIT_STRATEGY: clone # clone entire repo instead of reusing workspace
     GIT_DEPTH: 0 # avoid shallow clone to give sonar all the info it needs
