@@ -11,15 +11,15 @@ def getFileFromSource(fileName: str) -> str:
     return path.join(getCurrentFolder(), 'Source', fileName)
 
 
-def getResultsFolder() -> str:
+def getPublicFolder() -> str:
     '''Pfad zum Result-Ordner. Erstellt diesen wenn nötig.'''
-    resultPath = path.join(getCurrentFolder(), 'Results')
+    resultPath = path.join(getCurrentFolder(), 'public')
     if not path.exists(resultPath):
         makedirs(resultPath)
 
     return resultPath
 
 
-def getFileFromResults(fileName: str) -> str:
+def getFileFromPublic(fileName: str) -> str:
     '''Pfad zum der übergebenen Datei im Source-Ordner.'''
-    return path.join(getResultsFolder(), fileName)
+    return path.join(getPublicFolder(), fileName)

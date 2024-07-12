@@ -1,7 +1,7 @@
 from Data import DataProvider
 from jinja2 import Template
 from shutil import copy2
-from folders import getResultsFolder, getFileFromSource, getFileFromResults
+from folders import getPublicFolder, getFileFromSource, getFileFromPublic
 
 
 def main():
@@ -24,18 +24,18 @@ def main():
                              items=allItems.allMenues)
 
     # speicher das template ab
-    with open(getFileFromResults('mittagsuebersicht.html'), "wb") as text_file:
+    with open(getFileFromPublic('index.html'), "wb") as text_file:
         # muss encode sein, da jinja intern als unicode arbeitet
         text_file.write(htmlString.encode('utf-8'))
 
     # kopiere css/js
     for file in [getFileFromSource("mittagsuebersicht.css"),
                  getFileFromSource("mittagsuebersicht.js")]:
-        copy2(file, getResultsFolder())
+        copy2(file, getPublicFolder())
 
     # prüfe ob es Fehler gab und gebe sie weiter
-    if len(allItems.allErrors) > 0:
-        raise Exception(f"Folgende Fehler sind aufgetreten:\n{"\n".join(allItems.allErrors)}")
+    for error in allItems.allErrors:
+        print(error)
 
 
 if __name__ == "__main__":

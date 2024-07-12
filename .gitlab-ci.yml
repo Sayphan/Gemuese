@@ -8,7 +8,7 @@ stages:
   - test
   - analyze
 
-run:
+pages:
   stage: execution
   before_script:
     - python --version
@@ -17,9 +17,7 @@ run:
     - python run.py
   artifacts:
     paths:
-      - ./Results/mittagsuebersicht.html
-      - ./Results/mittagsuebersicht.css
-      - ./Results/mittagsuebersicht.js
+      - public
   only:
     - branches
 
