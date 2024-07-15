@@ -4,12 +4,12 @@ variables:
   PIP_CACHE_DIR: "${CI_PROJECT_DIR}/.cache/pip"
 
 stages:
-  - execution
+  - build
   - test
   - analyze
 
 pages:
-  stage: execution
+  stage: build
   before_script:
     - python --version
     - pip install -r requirements.txt
