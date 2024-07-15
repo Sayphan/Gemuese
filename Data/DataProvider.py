@@ -140,10 +140,6 @@ class DataProvider(object):
                         currentMenu.append(Menue(self._replaceString(value), ""))
                     counter += 1
 
-                # Mindestens eine Zeile erzeugen
-                if len(currentMenu) == 0:
-                    currentMenu.append(Menue("", ""))
-
                 tagesMenue = TagesMenue(self.wochenDict.get(wochentag),
                                         Date.today().weekday() == wochentag,
                                         currentMenu)
@@ -187,14 +183,21 @@ class DataProvider(object):
                     else:
                         currentMenu.append(Menue(text, ""))
 
-                # Mindestens eine Zeile erzeugen
-                if len(currentMenu) == 0:
-                    currentMenu.append(Menue("", ""))
-
                 tagesMenue = TagesMenue(self.wochenDict.get(wochentag),
                                         Date.today().weekday() == wochentag,
                                         currentMenu)
                 uebersicht.appendTagesMenu(tagesMenue)
+
+    def _createEmptyMenu(self, cantina: str, uebersicht: Uebersicht, text: str) -> None:
+        for day in self.wochenDict.keys():
+            currentMenu = KantinenMenue(cantina)
+            currentMenu.append(Menue(self._replaceString(text), ""))
+
+            tagesMenue = TagesMenue(self.wochenDict.get(day),
+                                    Date.today().weekday() == day,
+                                    currentMenu)
+
+            uebersicht.appendTagesMenu(tagesMenue)
 
     def collectMenues(self) -> Uebersicht:
         '''Lädt alle Menüs und gibt diese als Übersicht zurück.'''
@@ -207,6 +210,8 @@ class DataProvider(object):
                 url, searchterms = getProps()
                 getMenues(name, uebersicht, self._getFileAsBytes(url, searchterms))
             except Exception as Ex:
+                # erzeuge ein neues leeres Menü
+                self._createEmptyMenu(name, uebersicht, "Es konnte kein Speiseplan gefunden werden.")
                 uebersicht.appendError(f'{name}: {str(Ex)}')
 
         return uebersicht
