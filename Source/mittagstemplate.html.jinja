@@ -14,7 +14,7 @@
 
 <nav>
     {% for tagesMenue in items %}
-    <button onclick="showContent('{{ tagesMenue.tag | lower }}')">{{ tagesMenue.tag }}</button>
+    <button onclick="showContent('{{ tagesMenue.tag | lower }}')" id="{{ tagesMenue.tag | lower }}Button" class="dayButtons">{{ tagesMenue.tag }}</button>
     {% endfor %}
 </nav>
 
@@ -22,7 +22,7 @@
 <div id="{{ tagesMenue.tag | lower }}" class="content">
     <h2>{{ tagesMenue.tag }}</h2>
     {% for kantinenmenue in tagesMenue.kantinenMenues %}
-    <h3>{{ kantinenmenue.kantine }} :</h3>
+    <h3>{{ kantinenmenue.kantine }}</h3>
     <table>
 		<tHead>
 			<tr>
