@@ -1,6 +1,6 @@
 function showContent(day) {
     const contents = document.getElementsByClassName('content');
-    const buttons = document.getElementsByClassName('dayButtons');
+    const buttons = document.getElementsByTagName('button');
 
     for (let i = 0; i < contents.length; i++) {
         contents[i].style.display = 'none';

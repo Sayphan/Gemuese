@@ -1,5 +1,5 @@
 body {
-    font-family: 'IBYKUS-Iconset', Arial, sans-serif}
+    font-family: 'Asap', Arial, sans-serif}
 nav {
     display: flex;
     background-color: #333;
@@ -15,6 +15,7 @@ nav button {
     border: none;
     cursor: pointer;
     text-align: center;
+    font-weight : bold;
 }
 nav button:hover {
     background-color: #575757;
