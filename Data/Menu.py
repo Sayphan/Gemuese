@@ -7,8 +7,9 @@ class Menue(object):
 
 class KantinenMenue(object):
     """Datenobjekt, welches alle Menüs für eine Kantine enthält."""
-    def __init__(self, kantine: str):
+    def __init__(self, kantine: str, url: str):
         self.kantine = kantine
+        self.url = url
         self.menues: list[Menue] = []
 
     def append(self, menue: Menue) -> None:

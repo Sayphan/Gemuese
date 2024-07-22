@@ -20,9 +20,18 @@
 
 {% for tagesMenue in items %}
 <div id="{{ tagesMenue.tag | lower }}" class="content">
-    <h2>{{ tagesMenue.tag }}</h2>
     {% for kantinenmenue in tagesMenue.kantinenMenues %}
-    <h3>{{ kantinenmenue.kantine }}</h3>
+    <div class="row">
+        <div class="column">
+            <h2>{{ kantinenmenue.kantine }}</h2>
+        </div>
+        <div class="column">
+            {% if kantinenmenue.url %}
+                <a class="bottom" target="_blank" href={{kantinenmenue.url}}>Zum Speiseplan</a>
+            {% endif %}
+        </div>
+    </div>
+
     <table>
 		<tHead>
 			<tr>

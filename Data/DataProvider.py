@@ -11,6 +11,7 @@ class DataProvider(object):
         self._date = date
 
         self.wochenDict: dict[int, str] = {0: "Montag", 1: "Dienstag", 2: "Mittwoch", 3: "Donnerstag", 4: "Freitag"}
+        self.urlDict: dict[str, str] = {}
 
     # region Basics
     def getKW(self) -> str:
@@ -57,6 +58,10 @@ class DataProvider(object):
         # entferne die Zeilenumbrüche
         value = value.replace("\n", " ")
 
+        # entferne alle führenden "H " und "W " (Marker halbe Protion/Proteinreich Melexis)
+        value = value.removeprefix("H ")
+        value = value.removeprefix("W ")
+
         # solange wiederholen bis keine doppelten leerzeichen mehr gefunden werden
         while (True):
             value = value.replace("  ", " ")
@@ -86,7 +91,7 @@ class DataProvider(object):
 
         return True
 
-    def _getFileAsBytes(self, url: str, suchNames: list[str]) -> bytes:
+    def _getFileAsBytes(self, cantina: str, url: str, suchNames: list[str]) -> bytes:
         '''
         Sucht einen Dateilink mittels des gegebenen Suchnamen von der gegebenen URL
         und lädt die Datei in einen Byte-String.
@@ -102,6 +107,7 @@ class DataProvider(object):
             # ...die den Suchnamen im Text haben ...
             if self._checkAllInString(suchNames, url_link):
                 # ... um die Datei des Links herunterzuladen
+                self.urlDict[cantina] = url_link
                 response = requestGet(url_link)
                 # Prüfung ob die Datei korrekt geladen werden konnte
                 if response.status_code != 200:
@@ -129,7 +135,7 @@ class DataProvider(object):
             preise: list[str] = [self._getEuroFromString(header_value) for header_value in data[0][1:]]
 
             for wochentag in range(0, 5):   # Mo bis Fr
-                currentMenu = KantinenMenue(kantine)
+                currentMenu = KantinenMenue(kantine, self.urlDict.get(kantine))
                 # Erste Zeile ist Tabellenkopf und ab zweiter Zeile sind die Menüs der einzelnen Tage:
                 data_array = data[wochentag + 1]
                 counter = 0
@@ -160,7 +166,7 @@ class DataProvider(object):
             data: list[str | None] = tab.extract()
 
             for wochentag in range(0, 5):   # Mo bis Fr
-                currentMenu = KantinenMenue(kantine)
+                currentMenu = KantinenMenue(kantine, self.urlDict.get(kantine))
                 # wdh. für jede Datenzeile -> erste Zeile ist Überschrift mit Wochentagen (links nach rechts)
                 for dataRow in data[1:]:    # start mit 2. Zeile
                     # Extrahiere den Eintrag aus der Spalte für den entsprechenden Wochentag
@@ -190,7 +196,7 @@ class DataProvider(object):
 
     def _createEmptyMenu(self, cantina: str, uebersicht: Uebersicht, text: str) -> None:
         for day in self.wochenDict.keys():
-            currentMenu = KantinenMenue(cantina)
+            currentMenu = KantinenMenue(cantina, "")
             currentMenu.append(Menue(self._replaceString(text), ""))
 
             tagesMenue = TagesMenue(self.wochenDict.get(day),
@@ -208,7 +214,7 @@ class DataProvider(object):
                                           ('Gulaschkanone', self._getGulaschPropertys,  self._getMenusGulaschMenues)]:
             try:
                 url, searchterms = getProps()
-                getMenues(name, uebersicht, self._getFileAsBytes(url, searchterms))
+                getMenues(name, uebersicht, self._getFileAsBytes(name, url, searchterms))
             except Exception as Ex:
                 # erzeuge ein neues leeres Menü
                 self._createEmptyMenu(name, uebersicht, "Es konnte kein Speiseplan gefunden werden.")
