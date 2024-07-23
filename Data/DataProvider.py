@@ -156,6 +156,22 @@ class DataProvider(object):
         # Öffnen der Datei und aus der ersten Seite suchen wir alle Tabellen
         doc: Document = Document(stream=file)
         page: Page = doc[0]
+
+        # Finde alle Standartmenüs
+        gulaschDefault: list[Menue] = []
+        read: bool = False
+        # lade den ganzen Text aus der Seite
+        for text in page.get_text(option="text").split("\n"):
+            # wenn täglich gefunden, markiere für Start des Lesens
+            if "täglich" in text:
+                read = True
+            # wenn gefunden, dann brich Suche ab -> Wir haben alles
+            elif "wechselnde Tagesgerichte" in text:
+                break
+            # solange lesen markiert, lese die Texte als Menüs
+            elif read:
+                gulaschDefault.append(Menue.createFromText(text))
+
         # Strategy ignoriert füllfarbe von Zellen zur Erkennung
         tableFinder: table.TableFinder = page.find_tables(vertical_strategy="lines_strict",
                                                           horizontal_strategy='lines_strict')
@@ -167,6 +183,8 @@ class DataProvider(object):
 
             for wochentag in range(0, 5):   # Mo bis Fr
                 currentMenu = KantinenMenue(kantine, self.urlDict.get(kantine))
+                # füge alle Standartmenüs hinzu
+                currentMenu.extend(gulaschDefault)
                 # wdh. für jede Datenzeile -> erste Zeile ist Überschrift mit Wochentagen (links nach rechts)
                 for dataRow in data[1:]:    # start mit 2. Zeile
                     # Extrahiere den Eintrag aus der Spalte für den entsprechenden Wochentag

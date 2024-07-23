@@ -1,8 +1,34 @@
+from re import findall
+
+
 class Menue(object):
     """Datenobjekt, welches ein Menü und dessen Preis enthält."""
     def __init__(self, menu: str, preis: str):
-        self.menu = menu
+        # erster Buchstabe immer Groß
+        if len(menu) > 1:
+            self.menu = menu[0].upper() + menu[1:]
+        else:
+            self.menu = menu
+
         self.preis = preis
+
+    @classmethod
+    def createFromText(cls, text: str) -> 'Menue':
+        menues: list[str] = []
+        preise: list[str] = []
+
+        for string in text.split(") "):
+            # finde den Preis aus Teilstring
+            preis_value: list[float] = findall(r"[-+]?(?:\d*\,*\d+)", string)
+            if len(preis_value) > 0:
+                preise.append(f'{preis_value[0]} €')
+
+            # entferne Preise, Klammerm am Ende und ein eventuell vorkommendes "oder"
+            string = string.rstrip('0123456789,€() ')
+            string = string.removeprefix('oder ')
+            menues.append(string)
+
+        return cls(' / '.join(menues), ' / '.join(preise))
 
 
 class KantinenMenue(object):
@@ -15,6 +41,9 @@ class KantinenMenue(object):
     def append(self, menue: Menue) -> None:
         """Fügt ein Menü hinzu."""
         self.menues.append(menue)
+
+    def extend(self, menues: list[Menue]) -> None:
+        self.menues.extend(menues)
 
     def replaceLastCost(self, preis: str) -> None:
         """Ersetzt den Preis in dem letzten Menü"""
