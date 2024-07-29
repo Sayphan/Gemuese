@@ -59,9 +59,8 @@ class KantinenMenue(object):
 
 class TagesMenue(object):
     """Datenobjekt, welches alle Menüs des Tages enthält."""
-    def __init__(self, Tag: str, enabled: bool, kantinenMenu: KantinenMenue):
+    def __init__(self, Tag: str, kantinenMenu: KantinenMenue):
         self.tag = Tag
-        self.enabled = enabled
         self.kantinenMenues: list[KantinenMenue] = [kantinenMenu]
 
     def append(self, KantinenMenu: KantinenMenue) -> None:
