@@ -20,6 +20,8 @@ pages:
       - public
   only:
     - branches
+  tags:
+    - docker
 
 #test:
 #  stage: test
