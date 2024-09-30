@@ -56,8 +56,14 @@ class GulaschkanoneMenuLoader(BaseMenuLoader):
 
             for wochentag in range(0, 5):   # Mo bis Fr
                 currentMenu = KantinenMenue(self.kantine, self.pdfURL)
-                # füge alle Standartmenüs hinzu
-                currentMenu.extend(gulaschDefault)
+
+                # füge alle Standartmenüs hinzu wenn kein Feier/Ruhetag
+                firstCellValue: str | None = data[1][wochentag]
+                if not (firstCellValue is None
+                        or 'ruhetag' in firstCellValue.lower()
+                        or 'feiertag' in firstCellValue.lower()):
+                    currentMenu.extend(gulaschDefault)
+
                 # wdh. für jede Datenzeile -> erste Zeile ist Überschrift mit Wochentagen (links nach rechts)
                 for dataRow in data[1:]:    # start mit 2. Zeile
                     # Extrahiere den Eintrag aus der Spalte für den entsprechenden Wochentag
