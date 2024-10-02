@@ -7,6 +7,30 @@ M - Mittags-
 S - Standort  
 E - Erfurt  
 
+## Beschreibung
+Script um die Speisepläne der am Standort Erfurt verfügbaren Mittagsmöglichkeiten zu bündeln und gesammelt zur Verfügung zu stellen.
+
+Hierzu werden die Speisepläne der 3 Optionen: Melexis (Esseecke), Sportklinik und Gulaschkanone aus dem Web passend zur aktuellen Kalenderwoche als pdf-Datei gesucht und geladen. Anschließend werden diese pdfs eingelesen und aus den Menüoptionen eine html-Seite aus einem definiertem Template genieriert.
+
+Mittels Pipeline und eines definierten Schedules  (Mo-Fr 6 Uhr) wird die Durchführung automatisiert durchgeführt und anschließend auf Gitlab-Pages gehostet.
+
+## Technik
+Die eingesetzte Programmiersprache ist Python in Version 3. Desweiteren sind folgende weitere Pakete über PIP zu installieren (siehe auch requirements.txt):
+- [Requests](https://pypi.org/project/requests/) : Zugriff auf Ressourcen aus dem WWW per Get-Request
+- [beautifulsoup4](https://pypi.org/project/beautifulsoup4/) : Unterstützung beim parsen der html nach den Speiseplänen (pdf) 
+- [pymupdf](https://pypi.org/project/PyMuPDF/) : Extraxtion der Texte aus dem pdf der Speisepläne
+- [Jinja2](https://pypi.org/project/Jinja2/) : Generierung der Website aus einem definiertem Template und den ermittelten Menüs der Kantinen
+
+## Kontakt
+Bei Fragen / Problemen Scott Zachariä oder Markus Heine per Teams/EMail kontaktieren.
+
+## Authoren und Mitwirkende
+- Markus Heine
+- Scott Zachariä
+- Steve Lenz
+- Romeo Arnold
+
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
@@ -57,12 +81,6 @@ When you're ready to make this README your own, just edit this file and use the 
 
 Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
 
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
 ## Badges
 On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
 
@@ -87,9 +105,6 @@ State if you are open to contributions and what your requirements are for accept
 For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
 You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
 
 ## License
 For open source projects, say how it is licensed.
