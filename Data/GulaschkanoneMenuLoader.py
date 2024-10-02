@@ -59,18 +59,21 @@ class GulaschkanoneMenuLoader(BaseMenuLoader):
 
                 # füge alle Standartmenüs hinzu wenn kein Feier/Ruhetag
                 firstCellValue: str | None = data[1][wochentag]
-                if not (firstCellValue is None
-                        or 'ruhetag' in firstCellValue.lower()
-                        or 'feiertag' in firstCellValue.lower()):
+                freierTag = self.isFreierTag(firstCellValue)
+                if not (firstCellValue is None or freierTag):
                     currentMenu.extend(gulaschDefault)
 
                 # wdh. für jede Datenzeile -> erste Zeile ist Überschrift mit Wochentagen (links nach rechts)
                 for dataRow in data[1:]:    # start mit 2. Zeile
                     # Extrahiere den Eintrag aus der Spalte für den entsprechenden Wochentag
                     text = self._replaceString(dataRow[wochentag])
+
+                    if freierTag:
+                        currentMenu.append(Menue(firstCellValue, ""))
+                        break  # wir sind hier fertig
                     # wir wollen keine Leereinträge -> Skip
                     # 'Scan mich: kann entstehen, wenn er den QR Code als Zelle interpretiert
-                    if not text or 'scan mich:' in str.lower(text):
+                    elif not text or 'scan mich:' in str.lower(text):
                         continue
                     # Sonderfallbehandlung für chili con carne
                     elif text[-1] == '~' or (text[-1] == '€' and len(text) > 6):

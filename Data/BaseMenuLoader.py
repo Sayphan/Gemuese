@@ -37,6 +37,15 @@ class BaseMenuLoader(metaclass=ABCMeta):
         """Kantinenname"""
         return self._kantine
 
+    @property
+    def freietage(self) -> list[str]:
+        '''Liste an Bezeichnungen für freie Tage'''
+        return ["geschlossen", "tag der deutschen einheit", "feiertag", "ruhetag", "neujahr",
+                "karfreitag", "ostermontag", "tag der arbeit", "christi himmelfahrt",
+                "pfingstmontag", "weltkindertag", "refomationstag", "weihnachten",
+                "2. weihnachtsfeiertag", "zweiter weihnachtsfeiertag", "heiligabend",
+                "erster weihnachtsfeiertag", "erster weihnachtsfeiertag", "silvester"]
+
     # region helper
     def _checkAllInString(self, searchTerms: list[str], value: str) -> bool:
         '''Prüft ob alle Ausdrücke im zu durchsuchenden String vorhanden sind.'''
@@ -76,6 +85,13 @@ class BaseMenuLoader(metaclass=ABCMeta):
                 return None
         else:
             return text
+
+    def isFreierTag(self, value: str) -> bool:
+        """prüfe ob der übergebene Text für einen freien Tag steht"""
+        for freierTag in self.freietage:
+            if freierTag in value.lower():
+                return True
+        return False
     # endregion
 
     # region getMenues
@@ -148,7 +164,10 @@ class BaseMenuLoader(metaclass=ABCMeta):
                 data_array = data[wochentag + 1]
                 counter = 0
                 for value in data_array[1:]:    # erste Spalte ist der Tagesname, brauchen wir nicht
-                    if preise[counter]:    # wenn ein Preis gefunden worde
+                    if self.isFreierTag(value):
+                        currentMenu.append(Menue(self._replaceString(value), ""))
+                        break  # wenn freier Tag, dann können wir bereits abbrechen
+                    elif preise[counter]:    # wenn ein Preis gefunden worde
                         currentMenu.append(Menue(self._replaceString(value), preise[counter]))
                     else:
                         currentMenu.append(Menue(self._replaceString(value), ""))
