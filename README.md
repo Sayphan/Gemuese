@@ -22,13 +22,13 @@ Die eingesetzte Programmiersprache ist Python in Version 3. Desweiteren sind fol
 - [Jinja2](https://pypi.org/project/Jinja2/) : Generierung der Website aus einem definiertem Template und den ermittelten Menüs der Kantinen
 
 ## Kontakt
-Bei Fragen / Problemen Scott Zachariä oder Markus Heine per Teams/EMail kontaktieren.
+Bei Fragen / Problemen [@Scott Zachariä](https://ibkgit02.win.ibykus.de/szachariae) oder [@Markus Heine](https://ibkgit02.win.ibykus.de/mheine) per Teams/EMail kontaktieren.
 
 ## Authoren und Mitwirkende
-- Markus Heine
-- Scott Zachariä
-- Steve Lenz
-- Romeo Arnold
+- [@Markus Heine](https://ibkgit02.win.ibykus.de/mheine)
+- [@Scott Zachariä](https://ibkgit02.win.ibykus.de/szachariae)
+- [@Steve Lenz](https://ibkgit02.win.ibykus.de/slenz)
+- [@Romeo Arnold](https://ibkgit02.win.ibykus.de/rarnold)
 
 
 ## Getting started
