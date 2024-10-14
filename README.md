@@ -30,7 +30,6 @@ Bei Fragen / Problemen [@Scott Zachariä](https://ibkgit02.win.ibykus.de/szachar
 - [@Steve Lenz](https://ibkgit02.win.ibykus.de/slenz)
 - [@Romeo Arnold](https://ibkgit02.win.ibykus.de/rarnold)
 
-
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.
