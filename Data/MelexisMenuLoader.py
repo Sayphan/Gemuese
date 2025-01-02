@@ -10,6 +10,9 @@ class MelexisMenuLoader(BaseMenuLoader):
     def _getProperties(self) -> tuple[str, list[str]]:
         ''' Gibt die Eigenschaften für die Kantine zurück'''
         url = 'https://www.essecke-erfurt.de/mittagsverpflegung/essecke-melexis/'
-        searchterms = [f'Speiseplan+{self.kw}', '.pdf']
+
+        # Melexis nutzt kein KW sondern zählt die Wochen manuell hoch ???
+        kw = format(int(self._kw) - 1, '02d')
+        searchterms = [f'Speiseplan+{kw}', '.pdf']
 
         return (url, searchterms)
