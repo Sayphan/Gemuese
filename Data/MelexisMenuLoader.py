@@ -11,6 +11,6 @@ class MelexisMenuLoader(BaseMenuLoader):
         ''' Gibt die Eigenschaften für die Kantine zurück'''
         url = 'https://www.essecke-erfurt.de/mittagsverpflegung/essecke-melexis/'
 
-        searchterms = [f'Speiseplan+{kw}', '.pdf']
+        searchterms = [f'Speiseplan+{self.kw}', '.pdf']
 
         return (url, searchterms)
