@@ -68,6 +68,9 @@ class GulaschkanoneMenuLoader(BaseMenuLoader):
                     # Extrahiere den Eintrag aus der Spalte für den entsprechenden Wochentag
                     text = self._replaceString(dataRow[wochentag])
 
+                    # ermittle den Preis aus dem String
+                    euro = self._getEuroFromString(text)
+
                     if freierTag:
                         currentMenu.append(Menue(firstCellValue, ""))
                         break  # wir sind hier fertig
@@ -75,12 +78,11 @@ class GulaschkanoneMenuLoader(BaseMenuLoader):
                     # 'Scan mich: kann entstehen, wenn er den QR Code als Zelle interpretiert
                     elif not text or 'scan mich:' in str.lower(text):
                         continue
-                    # Sonderfallbehandlung für chili con carne
-                    elif text[-1] == '~' or (text[-1] == '€' and len(text) > 6):
-                        # ermittle den Preis aus dem String
-                        euro = self._getEuroFromString(text)
-                        # ermittle den eigentlichen Namen aus dem String
-                        menu = text.rstrip("0123456789,€~: ")
+                    # Sonderfallbehandlung für bspw chili con carne
+                    elif euro is not None and not text[0].isnumeric():
+                        # ermittle den eigentlichen Namen aus dem String (Den Betrag und den € entfernen)
+                        menu = text.replace(euro.rstrip('€ '), '')
+                        menu = menu.replace('€', '')
                         currentMenu.append(Menue(menu, euro))
                     # Wenn der Text auf € endet, ist es der Preis für das Menü aus der vorherigen Zeile
                     elif text[-1] == '€':
