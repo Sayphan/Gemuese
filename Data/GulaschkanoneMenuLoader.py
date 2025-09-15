@@ -3,6 +3,8 @@ from typing import override
 from Data import Menue, TagesMenue, KantinenMenue, Uebersicht
 from pymupdf import Document, Page, table
 
+QRCODETEXT = "scan mich"
+
 
 class GulaschkanoneMenuLoader(BaseMenuLoader):
     def __init__(self, kw: str):
@@ -28,6 +30,8 @@ class GulaschkanoneMenuLoader(BaseMenuLoader):
             # wenn gefunden, dann brich Suche ab -> Wir haben alles
             elif "wechselnde Tagesgerichte" in text:
                 break
+            elif QRCODETEXT in str.lower(text):
+                continue  # kann vorkommen, wenn der QR-Text oberhalb der Tabelle vorkommt
             # solange lesen markiert, lese die Texte als Menüs
             elif read:
                 gulaschDefault.append(Menue.createFromText(text))
@@ -76,7 +80,7 @@ class GulaschkanoneMenuLoader(BaseMenuLoader):
                         break  # wir sind hier fertig
                     # wir wollen keine Leereinträge -> Skip
                     # 'Scan mich: kann entstehen, wenn er den QR Code als Zelle interpretiert
-                    elif not text or 'scan mich:' in str.lower(text):
+                    elif not text or QRCODETEXT in str.lower(text):
                         continue
                     # Sonderfallbehandlung für bspw chili con carne
                     elif euro is not None and not text[0].isnumeric():
