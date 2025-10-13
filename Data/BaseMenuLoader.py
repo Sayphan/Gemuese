@@ -148,7 +148,8 @@ class BaseMenuLoader(metaclass=ABCMeta):
         datei = self._getFileAsBytes()
         doc: Document = Document(stream=datei)
         page: Page = doc[0]
-        tableFinder: table.TableFinder = page.find_tables()
+        tableFinder: table.TableFinder = page.find_tables(vertical_strategy="lines_strict",
+                                                          horizontal_strategy='lines_strict')
 
         # wenn wir Tabellen gefunden haben, dann laden wir alle Informationen aus der ersten Tabelle
         if len(tableFinder.tables) > 0:
