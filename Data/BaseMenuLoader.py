@@ -42,7 +42,7 @@ class BaseMenuLoader(metaclass=ABCMeta):
         '''Liste an Bezeichnungen für freie Tage'''
         return ["geschlossen", "tag der deutschen einheit", "feiertag", "ruhetag", "neujahr",
                 "karfreitag", "ostermontag", "tag der arbeit", "christi himmelfahrt",
-                "pfingstmontag", "weltkindertag", "refomationstag", "weihnachten",
+                "pfingstmontag", "weltkindertag", "reformationstag", "weihnachten",
                 "2. weihnachtsfeiertag", "zweiter weihnachtsfeiertag", "heiligabend",
                 "erster weihnachtsfeiertag", "erster weihnachtsfeiertag", "silvester"]
 
