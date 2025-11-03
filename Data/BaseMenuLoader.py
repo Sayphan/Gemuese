@@ -50,7 +50,7 @@ class BaseMenuLoader(metaclass=ABCMeta):
     def _checkAllInString(self, searchTerms: list[str], value: str) -> bool:
         '''Prüft ob alle Ausdrücke im zu durchsuchenden String vorhanden sind.'''
         for searchTerm in searchTerms:
-            if searchTerm not in value:
+            if searchTerm.lower() not in value.lower():
                 return False
 
         return True
