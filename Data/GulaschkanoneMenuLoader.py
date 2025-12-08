@@ -33,6 +33,9 @@ class GulaschkanoneMenuLoader(BaseMenuLoader):
             elif QRCODETEXT in str.lower(text):
                 continue  # kann vorkommen, wenn der QR-Text oberhalb der Tabelle vorkommt
             # solange lesen markiert, lese die Texte als Menüs
+            elif len(text) < 5:
+                # kein echtes Gericht, wahrscheinlich Emoji
+                continue
             elif read:
                 gulaschDefault.append(Menue.createFromText(text))
 
