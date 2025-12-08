@@ -8,49 +8,50 @@
     <script src="mittagsuebersicht.js"></script>
 </head>
 <body>
-<header>
-    Speisepläne für die KW-{{ KW }} vom {{Start}} bis {{Ende}}
-</header>
+<div class="ibkz">
+    <header>
+        Speisepläne für die KW-{{ KW }} vom {{Start}} bis {{Ende}}
+    </header>
 
-<nav>
+    <nav>
+        {% for tagesMenue in items %}
+        <button onclick="showContent('{{ tagesMenue.tag | lower }}')" id="{{ tagesMenue.tag | lower }}Button">{{ tagesMenue.tag }}</button>
+        {% endfor %}
+    </nav>
+
     {% for tagesMenue in items %}
-    <button onclick="showContent('{{ tagesMenue.tag | lower }}')" id="{{ tagesMenue.tag | lower }}Button">{{ tagesMenue.tag }}</button>
-    {% endfor %}
-</nav>
+    <div id="{{ tagesMenue.tag | lower }}" class="content">
+        {% for kantinenmenue in tagesMenue.kantinenMenues %}
+        <div class="row">
+            <div class="column">
+                <h2>{{ kantinenmenue.kantine }}</h2>
+            </div>
+            <div class="column">
+                {% if kantinenmenue.url %}
+                    <a class="bottom" target="_blank" href={{kantinenmenue.url}}>Zum Speiseplan</a>
+                {% endif %}
+            </div>
+        </div>
 
-{% for tagesMenue in items %}
-<div id="{{ tagesMenue.tag | lower }}" class="content">
-    {% for kantinenmenue in tagesMenue.kantinenMenues %}
-    <div class="row">
-        <div class="column">
-            <h2>{{ kantinenmenue.kantine }}</h2>
-        </div>
-        <div class="column">
-            {% if kantinenmenue.url %}
-                <a class="bottom" target="_blank" href={{kantinenmenue.url}}>Zum Speiseplan</a>
-            {% endif %}
-        </div>
+        <table>
+            <tHead>
+                <tr>
+                    <th>Menü</th>
+                    <th>Preis</th>
+                </tr>
+            </tHead>
+            <tbody>
+            {% for menu in kantinenmenue.menues %}
+                <tr>
+                    <td>{{menu.menu}}</td>
+                    <td>{{menu.preis}}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endfor %}
     </div>
-
-    <table>
-		<tHead>
-			<tr>
-				<th>Menü</th>
-				<th>Preis</th>
-			</tr>
-		</tHead>
-		<tbody>
-        {% for menu in kantinenmenue.menues %}
-			<tr>
-				<td>{{menu.menu}}</td>
-				<td>{{menu.preis}}</td>
-			</tr>
-		{% endfor %}
-		</tbody>
-    </table>
     {% endfor %}
-</div>
-{% endfor %}
-
+    </div>
 </body>
 </html>
