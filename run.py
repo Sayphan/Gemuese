@@ -15,7 +15,7 @@ def main():
     # lese das template als utf-8 codiert ein
     with open(getFileFromSource('mittagstemplate.html.jinja'),
               encoding='utf-8') as f:
-        tmpl = Template(f.read())
+        tmpl: Template = Template(f.read())
 
     # fülle das template mit allen Daten
     htmlString = tmpl.render(KW=kw,
@@ -29,9 +29,8 @@ def main():
         text_file.write(htmlString.encode('utf-8'))
 
     # kopiere css/js
-    for file in [getFileFromSource("mittagsuebersicht.css"),
-                 getFileFromSource("mittagsuebersicht.js")]:
-        copy2(file, getPublicFolder())
+    for file in ["mittagsuebersicht.css", "mittagsuebersicht.js"]:
+        copy2(getFileFromSource(file), getPublicFolder())
 
     # prüfe ob es Fehler gab und gebe sie weiter
     for error in allItems.allErrors:

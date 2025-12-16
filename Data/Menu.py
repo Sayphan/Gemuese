@@ -6,11 +6,23 @@ class Menue(object):
     def __init__(self, menu: str, preis: str):
         # erster Buchstabe immer Groß
         if len(menu) > 1:
-            self.menu = menu[0].upper() + menu[1:]
+            self._menu = menu[0].upper() + menu[1:]
         else:
-            self.menu = menu
+            self._menu = menu
 
-        self.preis = preis
+        self._preis = preis
+
+    @property
+    def menu(self) -> str:
+        return self._menu
+
+    @property
+    def preis(self) -> str:
+        return self._preis
+
+    @preis.setter
+    def preis(self, value: str) -> None:
+        self._preis = value
 
     @classmethod
     def createFromText(cls, text: str) -> 'Menue':
@@ -34,38 +46,58 @@ class Menue(object):
 class KantinenMenue(object):
     """Datenobjekt, welches alle Menüs für eine Kantine enthält."""
     def __init__(self, kantine: str, url: str):
-        self.kantine = kantine
-        self.url = url
-        self.menues: list[Menue] = []
+        self._kantine = kantine
+        self._url = url
+        self._menues: list[Menue] = []
+
+    @property
+    def kantine(self) -> str:
+        return self._kantine
+
+    @property
+    def url(self) -> str:
+        return self._url
+
+    @property
+    def menues(self) -> list[Menue]:
+        return self._menues
 
     def append(self, menue: Menue) -> None:
         """Fügt ein Menü hinzu."""
-        self.menues.append(menue)
+        self._menues.append(menue)
 
     def extend(self, menues: list[Menue]) -> None:
-        self.menues.extend(menues)
+        self._menues.extend(menues)
 
     def replaceLastCost(self, preis: str) -> None:
         """Ersetzt den Preis in dem letzten Menü"""
-        if len(self.menues) < 1:
+        if len(self._menues) < 1:
             raise Exception("Preis des letzten Menüs kann nicht ersetzt werden.")
 
-        item = self.menues[-1]
+        item = self._menues[-1]
         item.preis = preis
 
     def __len__(self) -> int:
-        return len(self.menues)
+        return len(self._menues)
 
 
 class TagesMenue(object):
     """Datenobjekt, welches alle Menüs des Tages enthält."""
     def __init__(self, Tag: str, kantinenMenu: KantinenMenue):
-        self.tag = Tag
-        self.kantinenMenues: list[KantinenMenue] = [kantinenMenu]
+        self._tag = Tag
+        self._kantinenMenues: list[KantinenMenue] = [kantinenMenu]
+
+    @property
+    def tag(self) -> str:
+        return self._tag
+
+    @property
+    def kantinenMenues(self) -> list[KantinenMenue]:
+        return self._kantinenMenues
 
     def append(self, KantinenMenu: KantinenMenue) -> None:
         """Fügt ein KantinenMenü hinzu."""
-        self.kantinenMenues.append(KantinenMenu)
+        self._kantinenMenues.append(KantinenMenu)
 
     def __eq__(self, other) -> bool:
         '''Prüfung auf Gleichheit der Klasse'''
@@ -78,19 +110,27 @@ class TagesMenue(object):
 class Uebersicht(object):
     """Datenobjekt, welches alle Menüs und die aufgetretenen Fehler beinhaltet."""
     def __init__(self):
-        self.allMenues: list[TagesMenue] = []
-        self.allErrors: list[str] = []
+        self._allMenues: list[TagesMenue] = []
+        self._allErrors: list[str] = []
+
+    @property
+    def allMenues(self) -> list[TagesMenue]:
+        return self._allMenues
+
+    @property
+    def allErrors(self) -> list[str]:
+        return self._allErrors
 
     def appendTagesMenu(self, tagesMenue: TagesMenue) -> None:
         """Fügt ein Tagesmenü dem entsprechenden Tag der Übersicht hinzu."""
         # ermittelt, ob es schon Einträge für den Tag gib
-        item = next((menu for menu in self.allMenues if menu == tagesMenue), None)
+        item = next((menu for menu in self._allMenues if menu == tagesMenue), None)
 
         if item is None:
-            self.allMenues.append(tagesMenue)
+            self._allMenues.append(tagesMenue)
         else:
             item.append(tagesMenue.kantinenMenues.pop())
 
     def appendError(self, error: str) -> None:
         """Fügt einen Fehlerstring der Übersicht hinzu."""
-        self.allErrors.append(error)
+        self._allErrors.append(error)
