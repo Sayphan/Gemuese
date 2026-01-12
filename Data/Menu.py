@@ -29,7 +29,7 @@ class Menue(object):
         menues: list[str] = []
         preise: list[str] = []
 
-        for string in text.split(") "):
+        for string in text.strip().split(") "):
             # finde den Preis aus Teilstring
             preis_value: list[float] = findall(r"[-+]?(?:\d*\,*\d+)", string)
             if len(preis_value) > 0:

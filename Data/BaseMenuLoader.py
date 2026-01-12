@@ -6,6 +6,11 @@ from pymupdf import Document, Page, table
 from Data import Menue, TagesMenue, KantinenMenue, Uebersicht
 
 
+class AnnouncementInfoException(Exception):
+    def __init__(self, *args):
+        super().__init__(*args)
+
+
 class BaseMenuLoader(metaclass=ABCMeta):
     def __init__(self, kw: str, kantine: str):
         self.wochenDict: dict[int, str] = {0: "Montag", 1: "Dienstag", 2: "Mittwoch", 3: "Donnerstag", 4: "Freitag"}
@@ -134,11 +139,13 @@ class BaseMenuLoader(metaclass=ABCMeta):
 
             uebersicht.appendTagesMenu(tagesMenue)
 
-    def getMenus(self, uebersicht: Uebersicht,) -> None:
+    def getMenus(self, uebersicht: Uebersicht) -> None:
         '''Öffnet die gegebene Datei und lädt alle gefundenen Menüs in die Übersicht.'''
-        # Öffnen der Datei und aus der ersten Seite suchen wir alle Tabellen
         try:
             self._loadMenus(uebersicht)
+        except AnnouncementInfoException as Ex:
+            # wir erzeugen das Announcement als Eintrag, wird hoffendlich Aussagekräftig sein
+            self._createEmptyMenu(uebersicht, str(Ex))
         except Exception as Ex:
             # erzeuge ein neues leeres Menü
             self._createEmptyMenu(uebersicht, "Es konnte kein Speiseplan gefunden werden.")
