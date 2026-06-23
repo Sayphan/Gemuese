@@ -54,6 +54,9 @@ class BaseMenuLoader(metaclass=ABCMeta):
     # region helper
     def _checkAllInString(self, searchTerms: list[str], value: str) -> bool:
         '''Prüft ob alle Ausdrücke im zu durchsuchenden String vorhanden sind.'''
+        # nur den Dateinamen !!
+        value = value.split('/').pop()
+
         for searchTerm in searchTerms:
             if searchTerm.lower() not in value.lower():
                 return False
