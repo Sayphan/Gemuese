@@ -1,0 +1,51 @@
+name: Deploy Python Site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - '**' # Triggert bei jedem Branch-Push (entspricht "only: branches")
+
+# Erlaubt dem Workflow, die Seite sicher auf GitHub Pages bereitzustellen
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Verhindert, dass parallele Deployments sich gegenseitig stören
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Richtet Python ein und übernimmt das Pip-Caching vollautomatisch
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip' # Erkennt Ihre requirements.txt und cacht automatisch
+
+      # Installiert die Abhängigkeiten und führt Ihr Skript aus
+      - name: Install Dependencies & Run Script
+        run: |
+          python --version
+          pip install -r requirements.txt
+          python run.py
+
+      # Lädt den generierten "public"-Ordner als Pages-Artefakt hoch
+      - name: Upload Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'public'
+
+      # Das eigentliche Live-Schalten (wird nur auf dem Hauptbranch ausgeführt)
+      - name: Deploy to GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        id: deployment
+        uses: actions/deploy-pages@v4
