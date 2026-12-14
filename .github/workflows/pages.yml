@@ -6,7 +6,7 @@ on:
       - '**' # Triggert bei jedem Branch-Push (entspricht "only: branches")
   schedule:
   # 0 = Minute, 6 = Stunde (UTC), * = jeden Tag, * = jeden Monat, 1-5 = Montag bis Freitag
-    - cron: '0 10 * * 1-5'
+    - cron: '0 6 * * 1-5'
 
 # Erlaubt dem Workflow, die Seite sicher auf GitHub Pages bereitzustellen
 permissions:
